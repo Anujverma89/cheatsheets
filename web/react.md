@@ -14,6 +14,7 @@
     * npm install -D webpack webpack-cli bable-loader @babel/core @babel/preset-react
 
 
+
 # concepts
 * Components
 * JSX : Javascript XML 
@@ -89,6 +90,27 @@
 
 ### Rules for JSX
 * aria-* and data-* is written as it was in html 
+
+
+### SSR, SSG, Pre-Rendering 
+* you can use next for server side rendering.
+* if you just want to use react as static site you can enable pre-rendring in static site by setting up in react-router-config.ts `prerender`
+* ssg : static site generation is done with the help of pre rendring.
+```ts
+  import type { Config } from "@react-router/dev/config";
+
+  export default {
+    // 1. Tell React Router you don't want a dynamic live server
+    ssr: false, 
+    
+    // 2. Tell it to compile these specific paths to raw HTML files during build
+    async prerender() {
+      return ["/", "/about", "/contact", "/blog/first-post"];
+    },
+  } satisfies Config;
+
+  // this is called Static Pre-rendering (Static Site Generation / SSG)
+```
 
 
 * Always Return a Single Root Element
