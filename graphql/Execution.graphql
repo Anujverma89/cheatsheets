@@ -1,0 +1,29 @@
+# execution : 
+# graphql services generates the reponse from reuqest via exections.
+
+# request contains : 
+# Schema 
+# document 
+# operationName
+# variableName
+# variableValue
+# intialValue
+# extensions.
+
+
+
+# Operations : 
+query{
+
+}
+
+
+mutation{
+
+}
+
+subscription{
+    data{
+        
+    }
+}

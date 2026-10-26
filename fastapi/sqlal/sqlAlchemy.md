@@ -1,8 +1,98 @@
 # SQLAlchemy : A tool used for python language used to interact with Database. 
 
 ## Parts : 
-* Core : Engine( for connection ), Transation , SQL execution
-* ORM : Mapping db table with python object 
+* Core : Engine( for connection ), Transation , SQL execution, Creation(Insert), Query(Select), Modify(Update, delete)
+* ORM : Mapping db table with python object , DeclerativeBase, Mapped, mapped_column, constratins, Create, Query(Insert), Delete, Update, Querying joined tables using selectin, loading etc etc
+
+## Crux starts
+    ## install sqlalchemy 
+    ## create an engine (can be both async and sync)
+    ## write a model class
+    ## migrate to the database : 
+        * Ways to migrate 
+            * manunual using metadata.create_all()
+            * using alembic 
+            * generating compiled queries
+    ## perform operation 
+        * Insert using insert construct 
+        * Select using select construct ( selectinload, joinload) for multitable query, indxes to optimize performance
+            * Single index, 
+            * Partical index,
+            * Composite index, 
+            * Function index 
+        * Update & delete operation using update and delete construct 
+
+    ## performance : 
+        * user pg bouncer for connection mangement.
+        * setup mem_user properly. 
+        * log the slow query.
+        * user index properly.
+        * Take a regular backup of the database
+
+    ## security 
+        * don't user root user 
+        * change the pg_hba.conf to scram-sha-256 : password based authentication from trust based authentication (hba = host based authentication)
+        * grant access to the user of 0700 for directory and 0600 for file 
+        * 4 = read, 2 = write and 1 = traverse for dir and execute for file
+        * to group(read only) and user(both read and write) = 0750 ( directory) 0640 for file 
+## Crux ends 
+
+## Example 
+```py
+
+class User(Base):
+    __tablename__ = "users"
+
+    __table_args__ = (
+        UniqueConstraint(
+            "organization_id",
+            "email",
+            name="uq_user_org_email",
+        ),
+        Index(
+            "ix_user_email",
+            "email",
+        ),
+        {
+            "schema": "identity"
+        }
+    )
+
+    id: Mapped[UUID] = mapped_column(
+        primary_key=True,
+        default=uuid4,
+    )
+
+    email: Mapped[str] = mapped_column(
+        String(255),
+        nullable=False,
+        index=True,
+    )
+
+    organization_id: Mapped[UUID] = mapped_column(
+        ForeignKey(
+            "organization.id",
+            ondelete="CASCADE",
+        ),
+        nullable=False,
+    )
+
+    status: Mapped[UserStatus] = mapped_column(
+        SQLEnum(UserStatus),
+        nullable=False,
+        default=UserStatus.ACTIVE,
+    )
+
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        nullable=False,
+    )
+
+    organization: Mapped["Organization"] = relationship(
+        back_populates="users",
+    )
+```
 
 ## Reading core now : 
 * Engine : Engine is a way to connect with database and it holds the connection pool required to make connection
@@ -104,6 +194,21 @@
 * `meta_dataobj.create_all()` to create all database tables. 
 * `meta_dataobj.drop_all()` to drop all database tables.
 * however these are only suitable for small use cases and small applications for large apps we should use  `Alembic`
+```py
+
+@app.get("/db/create")
+async def create_db():
+    metadata = Base.metadata
+    try:
+        async with engine.connect() as conn:
+            await conn.run_sync(metadata.create_all)
+        return "Db created"
+    except SQLAlchemyError:
+        return SQLAlchemyError
+
+```
+
+
 
 ## ORM : Class based data manuplation  
 
@@ -253,7 +358,7 @@ user_table = Table(
 * detach : when object gets detached from the session.
 
 
-## Dialet : 
+## Dialect : 
 * Dialet in sqlalchemy is a translator that transalte the python object into db specific query. 
 
 
@@ -273,14 +378,37 @@ user_table = Table(
 
 ## Loading stratigies :: 
 * When we have to query data between tables which are internally related we need joins. 
-* In ORMS there are loading stratigies that are used to load data from related table. 
-* `lazy` : `lazy loading by  lazy = raise` it creats N+1 problem 
+* In ORMS there are loading stratigies that are used to load data from related table, these works as default when you query the related attribute form a table `user lazy = raise` to raise error when doining implicit query.
+* Use the join query upfront to load the data 
+* `lazy = select` : n+1 query everytime you do user.address it calls to address 
+* `lazy` : `lazy loading by  lazy = raise` raises error 
 * `joinedload` : makes a join query to load data. `select(User).options(joinedload(User.addresses))`
 * `selectin` : It solves the problem of N+1 in two queries 1 for main query and other for related queries 
 * `subqueryload`
 * `lazy options` : `lazy = no-load || raise_on_sql`
 * `immediateload` : 
 * `contains_eager`: `options(contains_eager(User.addresses)`
+
+```py
+from fastapi import FastAPI, Depends
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
+from sqlalchemy import select
+
+@app.get("/users")
+async def get_users(db: AsyncSession = Depends(get_db)):
+    # during query
+    # Explicitly batch-fetch posts alongside users in exactly 2 queries total
+    # many to many, one to may, makes 2 queries
+    stmt = select(User).options(selectinload(User.posts))
+    result = await db.execute(stmt)
+
+    # also can use joinedload() performs join one to one, many to one -> makes a singel query
+    
+    return result.scalars().all()
+
+
+```
 
 
 ## Ways we can connect classes with DB in orm 
@@ -319,4 +447,167 @@ user_table = Table(
         pass
 
     reg.map_imperatively = (User,user)
+```
+
+```py
+
+from sqlalchemy.orm import Mapped, mapped_column,relationship
+from sqlalchemy import String, Integer,ForeignKey, Index,CheckConstraint, UniqueConstraint, PrimaryKeyConstraint,text
+from src.db import Base
+from sqlalchemy import Enum as SQLEnum
+from enum import StrEnum
+from uuid import UUID
+
+
+class Status(StrEnum):
+    PENDING = "pending"
+    VERIFIED ="verified"
+
+
+
+class User(Base):
+    __tablename__ = "users"
+    
+    __table_args__ = (
+        Index("idx_user","id"),
+        Index("p_idx_user","id",postgresql_where = text("deleted_at IS NULL") ),
+        CheckConstraint(
+            "age >= 18",
+            name="valid_age_constraint"
+        ),
+        UniqueConstraint("id"),
+        PrimaryKeyConstraint("id"),
+        {
+            "schema":"identity"
+        }
+    )
+    
+    id:Mapped[UUID] = mapped_column(UUID, primary_key=True)
+    name:Mapped[str] = mapped_column(String(32), nullable=False)
+    age:Mapped[int] = mapped_column(Integer, nullable=False)
+    email:Mapped[str] = mapped_column(String(100), nullable=False)
+    verified:Mapped[Status] = mapped_column(SQLEnum(Status), default=Status.PENDING)
+    
+    orders:Mapped[list["Order"]] = relationship(back_populates="user")
+    
+    
+class Order(Base):
+    __tablename__ = "orders"
+    
+    id:Mapped[UUID] = mapped_column(UUID, primary_key=True)
+    user_id:Mapped[User] = mapped_column(ForeignKey("users.id"))
+    
+    user:Mapped[User]= relationship(back_populates="orders")
+    
+# in db there is no backpupulates it's a core orm feature eg. if you just fetch order and do order.user it will fetch all the users so which user , then user in which order is this.
+# in case of fetch user , do user.orders which orders ? orders in which user is this.
+    
+    
+"""
+SQL types in mapped_column
+
+    String
+    Text
+    Integer
+    BigInteger
+    SmallInteger
+    Boolean
+    Numeric
+    Float
+    Date
+    DateTime
+    Time
+    Interval
+    JSON
+    LargeBinary
+    Enum
+    Uuid
+"""
+
+"""
+mapped_column(
+    __type_pos=None,
+    *args,
+    init=...,
+    repr=...,
+    default=..., python does this
+    default_factory=...,
+    compare=...,
+    kw_only=...,
+    hash=...,
+    nullable=...,
+    primary_key=...,
+    deferred=...,
+    deferred_group=...,
+    deferred_raiseload=...,
+    sort_order=...,
+    active_history=...,
+    insert_default=..., python object insertion 
+    doc=...,
+    key=...,
+    index=..., True 
+    unique=...,
+    info=...,
+    onupdate=...,
+    server_default=..., db server  does this
+    server_onupdate=...,
+    comment=...,
+    system=...,
+    quote=...,
+    autoincrement=...,
+    *additional arguments...
+)
+
+
+"""
+
+
+"""
+relationship(
+    argument=...,
+    secondary=...,
+    primaryjoin=...,
+    secondaryjoin=...,
+    back_populates=...,
+    backref=...,
+    uselist=...,
+    collection_class=...,
+    cascade=...,
+    passive_deletes=...,
+    passive_updates=...,
+    lazy=...,
+    order_by=...,
+    foreign_keys=...,
+    remote_side=...,
+    single_parent=...,
+    delete_orphan=...,
+    viewonly=...,
+    overlaps=...,
+    innerjoin=...,
+    load_on_pending=...,
+)
+"""
+
+"""
+
+__table_args__ = (
+    ForeignKeyConstraint(
+        ["tenant_id", "user_id"],
+        ["tenant.id", "user.id"],
+        ondelete="CASCADE",
+    ),
+)
+
+"""
+
+"""
+ON DELETE CASCADE
+ON DELETE SET NULL
+ON DELETE RESTRICT -> AVOID DELETION OF PARENT
+ON DELETE NO ACTION 
+ON DELETE SET DEFAULT
+"""
+
+
+
 ```

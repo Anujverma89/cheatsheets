@@ -1,0 +1,15 @@
+artifact_uri: file:///home/anuj/Desktop/tutorials/generalAI/mlruns/0/2c8ae512d536422a96253cdcb39386d1/artifacts
+end_time: 1747892740784
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: 2c8ae512d536422a96253cdcb39386d1
+run_name: painted-shoat-55
+run_uuid: 2c8ae512d536422a96253cdcb39386d1
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1747892740775
+status: 3
+tags: []
+user_id: anuj

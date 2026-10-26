@@ -1,0 +1,35 @@
+query{
+    user{
+        name, 
+        email
+    }
+}
+
+# here name & email is selection set and name is seperately called as a field.
+
+# valid query 
+query{
+    user{
+        name, 
+        email,
+        realtionship{
+            name
+        }
+    }
+}
+
+type Person{
+    name:String, 
+    age:Int,
+}
+
+# schema for this 
+type User{
+    name:String,
+    email:String,
+    realtionship:Person
+}
+
+
+# a query produces result in same order in which the selection set was made.
+# if there comes a repetative fields they are skipped.

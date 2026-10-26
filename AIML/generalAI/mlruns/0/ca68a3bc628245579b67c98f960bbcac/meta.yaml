@@ -1,0 +1,15 @@
+artifact_uri: file:///home/anuj/Desktop/tutorials/generalAI/mlruns/0/ca68a3bc628245579b67c98f960bbcac/artifacts
+end_time: 1747893013256
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: ca68a3bc628245579b67c98f960bbcac
+run_name: useful-penguin-205
+run_uuid: ca68a3bc628245579b67c98f960bbcac
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1747893010582
+status: 3
+tags: []
+user_id: anuj

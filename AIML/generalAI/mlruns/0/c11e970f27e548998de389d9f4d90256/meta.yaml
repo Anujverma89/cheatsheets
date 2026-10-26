@@ -1,0 +1,15 @@
+artifact_uri: file:///home/anuj/Desktop/tutorials/generalAI/mlruns/0/c11e970f27e548998de389d9f4d90256/artifacts
+end_time: 1747892944484
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: c11e970f27e548998de389d9f4d90256
+run_name: bald-frog-690
+run_uuid: c11e970f27e548998de389d9f4d90256
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1747892944476
+status: 4
+tags: []
+user_id: anuj

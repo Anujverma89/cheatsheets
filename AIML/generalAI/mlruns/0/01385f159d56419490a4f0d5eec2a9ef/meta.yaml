@@ -1,0 +1,15 @@
+artifact_uri: file:///home/anuj/Desktop/tutorials/generalAI/mlruns/0/01385f159d56419490a4f0d5eec2a9ef/artifacts
+end_time: 1747892842944
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: 01385f159d56419490a4f0d5eec2a9ef
+run_name: respected-ram-738
+run_uuid: 01385f159d56419490a4f0d5eec2a9ef
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1747892842936
+status: 3
+tags: []
+user_id: anuj

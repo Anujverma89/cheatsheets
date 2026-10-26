@@ -7,3 +7,29 @@
     * Postgres : PL/pgSQL
     * Microsoft's SQL server : T-SQL
 
+
+postgres has meta-commands like : 
+* \l
+* \d
+* \dt
+* \q
+* \c
+
+mysql has both meta-commands and database metadata-command langauge like 
+* show databases;
+* show tables;
+
+# Administration level commands
+
+### Create User
+* CREATE USER user_name WITH PASSWORD 'pass_word';
+* rembember here string is enclosed in single quote;
+
+
+
+## Grant permissions : 
+* GRANT ALL ON DATABASE db_name to user_name;
+
+# DDL : Data defination langauge
+
+* 

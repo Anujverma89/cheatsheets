@@ -1,0 +1,28 @@
+# introspection helps us to create a intro about the schema 
+# introspection helps graphql server to define itself.
+
+"There is a pre defined way in graphQL to query api about api"
+"It returns us about different properties present in the api"
+
+# example 
+query {
+    __schema{
+        queryType{
+            name
+        }
+        mutationType{
+            name
+        }
+        subscriptionType{
+            name
+        }
+    }
+}
+
+# types : 
+__Schema
+__Type
+__Field
+__InputValue
+__EnumValue
+__Directive

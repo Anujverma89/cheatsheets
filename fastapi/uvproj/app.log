@@ -1,0 +1,5 @@
+{"timestamp": "2026-10-07 17:38:57,718", "message": "Request successfull", "logger": "jivem.auth", "file_name": "req_timer.py", "execution_time": 0.0009393129985255655}
+{"timestamp": "2026-10-07 17:38:58,186", "message": "Request successfull", "logger": "jivem.auth", "file_name": "req_timer.py", "execution_time": 0.0004078639976796694}
+{"timestamp": "2026-10-08 15:02:29,357", "message": "Request successfull", "logger": "jivem.auth", "file_name": "req_timer.py", "execution_time": 0.0007145630006561987, "request_url": "http://127.0.0.1:8000/"}
+{"timestamp": "2026-10-08 15:02:45,236", "message": "Request successfull", "logger": "jivem.auth", "file_name": "req_timer.py", "execution_time": 0.00043927200022153556, "request_url": "http://127.0.0.1:8000/"}
+{"timestamp": "2026-10-08 15:02:49,222", "message": "Request successfull", "logger": "jivem.auth", "file_name": "req_timer.py", "execution_time": 0.0005781750005553477, "request_url": "http://127.0.0.1:8000/auth/validate"}

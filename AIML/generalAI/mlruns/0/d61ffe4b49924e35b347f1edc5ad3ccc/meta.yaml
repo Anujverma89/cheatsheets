@@ -1,0 +1,15 @@
+artifact_uri: file:///home/anuj/Desktop/tutorials/generalAI/mlruns/0/d61ffe4b49924e35b347f1edc5ad3ccc/artifacts
+end_time: 1747892887060
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: d61ffe4b49924e35b347f1edc5ad3ccc
+run_name: crawling-calf-421
+run_uuid: d61ffe4b49924e35b347f1edc5ad3ccc
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1747892887049
+status: 4
+tags: []
+user_id: anuj

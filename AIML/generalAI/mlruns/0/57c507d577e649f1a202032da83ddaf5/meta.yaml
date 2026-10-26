@@ -1,0 +1,15 @@
+artifact_uri: file:///home/anuj/Desktop/tutorials/generalAI/mlruns/0/57c507d577e649f1a202032da83ddaf5/artifacts
+end_time: 1747893000945
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: 57c507d577e649f1a202032da83ddaf5
+run_name: vaunted-slug-136
+run_uuid: 57c507d577e649f1a202032da83ddaf5
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1747893000938
+status: 4
+tags: []
+user_id: anuj

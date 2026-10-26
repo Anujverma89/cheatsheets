@@ -1,0 +1,15 @@
+artifact_uri: file:///home/anuj/Desktop/tutorials/generalAI/mlruns/0/d29b2f2adbcb48d1beed31dbacceafa8/artifacts
+end_time: 1747893386013
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: d29b2f2adbcb48d1beed31dbacceafa8
+run_name: treasured-wasp-367
+run_uuid: d29b2f2adbcb48d1beed31dbacceafa8
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1747893384051
+status: 3
+tags: []
+user_id: anuj

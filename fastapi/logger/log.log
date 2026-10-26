@@ -1,0 +1,25 @@
+{"time": "2026-10-07 15:48:55,511", "message": "this is debug", "name": "__main__"}
+{"time": "2026-10-07 15:48:55,511", "message": "This is from core.config file", "name": "core.config"}
+{"time": "2026-10-07 15:48:55,511", "message": "Fatal", "name": "core.config"}
+{"time": "2026-10-07 15:49:19,424", "message": "this is debug", "name": "__main__"}
+{"time": "2026-10-07 15:49:19,424", "message": "This is from core.config file", "name": "core.config"}
+{"time": "2026-10-07 15:49:19,424", "message": "Fatal", "name": "core.config"}
+{"time": "2026-10-07 15:50:27,362", "message": "this is debug", "name": "__main__"}
+{"time": "2026-10-07 15:50:27,362", "message": "This is from core.config file", "name": "core.config"}
+{"time": "2026-10-07 15:50:27,362", "message": "Fatal", "name": "core.config"}
+{"time": "2026-10-07 15:50:27,362", "message": "Fatal", "name": "core.config.hello"}
+{"time": "2026-10-07 15:52:30,491", "message": "this is debug", "name": "__main__"}
+{"time": "2026-10-07 15:52:30,491", "message": "This is from core.config file", "name": "core.config"}
+{"time": "2026-10-07 15:52:30,491", "message": "Fatal", "name": "core.config"}
+{"time": "2026-10-07 15:52:30,491", "message": "Fatal", "name": "core.config.hello"}
+{"time": "2026-10-07 15:52:30,492", "message": "logger", "name": "__main__"}
+{"time": "2026-10-07 15:53:05,586", "message": "this is debug", "name": "__main__"}
+{"time": "2026-10-07 15:53:05,586", "message": "This is from core.config file", "name": "core.config"}
+{"time": "2026-10-07 15:53:05,586", "message": "Fatal", "name": "core.config"}
+{"time": "2026-10-07 15:53:05,587", "message": "Fatal", "name": "core.config.hello"}
+{"time": "2026-10-07 15:53:05,587", "message": "division by zero", "name": "__main__"}
+{"time": "2026-10-07 15:56:30,537", "message": "this is debug", "logger": "__main__", "file_name": "main.py", "line_number": 32, "timestamp": null}
+{"time": "2026-10-07 15:56:30,537", "message": "This is from core.config file", "logger": "core.config", "file_name": "config.py", "line_number": 11, "timestamp": null}
+{"time": "2026-10-07 15:56:30,537", "message": "Fatal", "logger": "core.config", "file_name": "config.py", "line_number": 12, "timestamp": null}
+{"time": "2026-10-07 15:56:30,537", "message": "Fatal", "logger": "core.config.hello", "file_name": "hello.py", "line_number": 6, "timestamp": null}
+{"time": "2026-10-07 15:56:30,537", "message": "division by zero", "logger": "__main__", "file_name": "main.py", "line_number": 40, "timestamp": null}

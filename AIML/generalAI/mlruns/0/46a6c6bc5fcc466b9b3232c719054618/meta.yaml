@@ -1,0 +1,15 @@
+artifact_uri: file:///home/anuj/Desktop/tutorials/generalAI/mlruns/0/46a6c6bc5fcc466b9b3232c719054618/artifacts
+end_time: 1747892979052
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: 46a6c6bc5fcc466b9b3232c719054618
+run_name: honorable-mole-902
+run_uuid: 46a6c6bc5fcc466b9b3232c719054618
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1747892979044
+status: 4
+tags: []
+user_id: anuj

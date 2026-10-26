@@ -1,0 +1,15 @@
+artifact_uri: file:///home/anuj/Desktop/tutorials/generalAI/mlruns/0/44213ee4125d49289fb3b3fa4feab377/artifacts
+end_time: 1747893115474
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: 44213ee4125d49289fb3b3fa4feab377
+run_name: casual-bass-709
+run_uuid: 44213ee4125d49289fb3b3fa4feab377
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1747893112794
+status: 3
+tags: []
+user_id: anuj

@@ -1,0 +1,90 @@
+# Flow of request and response 
+
+#Schema :  We will define a schema : Schema is a datastrcture which tell's which all data will be provided by graphQL service
+"Schema defines type, Query, Mutation, Subscription"
+
+#Resolver : Resolver is used to connect schema and datasource 
+
+
+# schema defination 
+# graphql service
+type User{
+    id:ID!
+    name:String!,
+    email:String!,
+    age:Int!,
+}
+
+# defining operations that are permitted in this schema 
+type Query{
+    User:User!
+    User(id:Id!):User
+}
+
+type Mutation{
+    modifyUserName(name:String!) : User!
+}
+
+type Subscription{
+
+}
+
+
+
+# frontend client query 
+
+query{
+    user(id:ID){
+        id, 
+        name,
+        email
+    }
+}
+
+
+# this will be sent to end point /graphql using http request
+
+
+#Response : 
+user{
+    id:34,
+    name:"Anuj Verma",
+    email:"panuj7295@gmail.com"
+}
+
+
+# See everyone is different he is different he loves traveling and being in group, I love being alone and working that's my type.
+
+
+# Define schema 
+    # root operations 
+    # directives
+    # input
+    # types
+
+# Define resolver 
+    # resolver : bridge between schema and resolver
+
+
+# Define query 
+
+
+# make request
+
+# validation 
+    "Correct syntax"
+    "Should be valid for defined schema"
+
+    "Should only query what exsits on schema"
+    "Should define the return type if other than enum or scalar"
+    "Like if the field is not leaf field it has to define all the sub field in it"
+
+
+# execution 
+
+# schema graphql langauge 
+# query graphql 
+# resovler : schema <- Resolver -> datasource written in any language 
+# http request
+
+# query -> HTTP /graphql -> Express -> Apollo Server -> parse -> validate schema -> call resolvers -> get data -> return JSON result

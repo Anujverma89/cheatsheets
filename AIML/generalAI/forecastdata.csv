@@ -1,0 +1,11 @@
+,weather,temp,humidity,play
+0,sunny,hot,high,No
+1,sunny,hot,high,No
+2,overcast,hot,high,Yes
+3,rain,mild,high,Maybe
+4,rain,cool,normal,Yes
+5,rain,cool,normal,Yes
+6,overcast,cool,normal,Yes
+7,sunny,mild,high,Maybe
+8,sunny,cool,normal,Yes
+9,rain,mild,normal,Maybe

@@ -1,0 +1,53 @@
+# graphql directives are used to anotate something : 
+# they are server level (graphQL service api)
+# client level (Document)
+# graphql directive is attached to schema(graphql service) or a query(graphql client) 
+
+
+query($id:ID){
+    user(id:$ID){
+        name,
+        email: @include(id:$isAdmin)
+    }
+}
+
+variable{
+    id:4,
+    isAdmin : true,
+}
+
+# directives can be used on : 
+# TypeSystemDirectiveLocation : used in schema 
+# ExecutableDirectiveLocation : used in query 
+
+
+# Directives gives server or client extra information of what to do with some field, query etc 
+# we can define a directive and can use it on some Field, Query or anything else.
+
+
+# ExecutableDirectiveLocation : on query 
+# TypeSystemDirectiveLocation : on Field 
+
+# example of directive on schema 
+type User{
+    name:String, 
+    email:String, 
+    post:[Post]! @deprecated(reason:"use NewPost instead")
+    newPosts: [Post]!
+}
+
+
+# this is the output to the client when we client queries to the server and this is done.
+
+# To define the user defined directive we have to use any amount TypeSystem or executableDirective
+
+directive @upper on Field
+
+directive @auth on MUTATION  
+
+# here we can define @auth on the MUTATION ( and server can perform some action according to the need)
+
+# we have to define the logic and parser for the directive
+
+
+# directive is defined in the service schema then it's schema is defined.

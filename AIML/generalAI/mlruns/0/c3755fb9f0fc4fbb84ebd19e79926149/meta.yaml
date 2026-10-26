@@ -1,0 +1,15 @@
+artifact_uri: file:///home/anuj/Desktop/tutorials/generalAI/mlruns/0/c3755fb9f0fc4fbb84ebd19e79926149/artifacts
+end_time: 1747892984588
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: c3755fb9f0fc4fbb84ebd19e79926149
+run_name: thundering-sheep-689
+run_uuid: c3755fb9f0fc4fbb84ebd19e79926149
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1747892984580
+status: 4
+tags: []
+user_id: anuj

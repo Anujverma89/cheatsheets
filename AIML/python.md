@@ -253,17 +253,22 @@ print(x)
 
 ### context managers : 
 * Context is an environment or a circumstance that gives meaning to something.
+* Context manager provides code an environment to work and automatically swaps that up eg need a stage to shoot move and after shooting everything is winded up & that's the context manager.
 * In order to provide context we use with in python `with somecontext as context:`
+
 ```py
 def manual_context():
     def __start__():
         print("started env")
 
-    def __end__():
+    def __exit__():
         print("ended env")
 
 with manual_context() as cont:
     print("this is manual context")
+
+    # here start() runs when with blocks starts exeucting the code 
+    # here end() runs when the with block exists the code.
 
 
 @contextmanager
@@ -277,7 +282,19 @@ def autocontext()
 with autocontext() as acon:
     print(acon) 
 
+
+    # context manager manually writes __enter__ __exit__
+    # inside __enter__ calls next(autocontext)
+    # inside __exit__ calls next(autocontext)
+
+    try:
+        next(autocontext)
+    catch StopIteration:
+        print("yield stopped")
+    
+    # fast api manages this internally 
 ```
+
 
 
 
@@ -336,7 +353,20 @@ def user():
 @user.setter
 def set_user():
 
-@classmethod
+### @classmethod
+# class methods are used in class to provide an additional way to create an object or to initialize the class object.
+# they act as a named constructor since python have no named constructor.
+
+class User:
+    def __init__(self, name):
+        self.name = name
+
+
+    @classmethod 
+        def from_string(cls, name:str):->User
+            return cls(name) # calls the initial construcutor 
+
+
 
 @staticmethod
 

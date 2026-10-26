@@ -1,0 +1,15 @@
+artifact_uri: file:///home/anuj/Desktop/tutorials/generalAI/mlruns/0/4fe0a564d71a469fb0e6a3cebfe52fce/artifacts
+end_time: 1747892765458
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: 4fe0a564d71a469fb0e6a3cebfe52fce
+run_name: tasteful-elk-948
+run_uuid: 4fe0a564d71a469fb0e6a3cebfe52fce
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1747892765452
+status: 3
+tags: []
+user_id: anuj

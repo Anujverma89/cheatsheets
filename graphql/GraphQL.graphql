@@ -1,0 +1,455 @@
+# this is comment in graphql 
+# lexical meanings means the meaning of the word or vocabulary in the given language with respect to context.
+# In graphQL we have lexical tokens and ignored tokens
+
+
+# Ignored tokens : comments, line terminators, commas, white spaces, UnicodeBom.
+# lexical tokens : punctuator, Name,  intValue, floatValue, stringValue.
+
+
+# different line terminators : \n(Line feed) , \r(carriage return)
+# source Text : The text used to define the operations in language.
+
+# Scalar values : 
+# simple string, int, etc 
+
+# object values : 
+# variables that has some properties.
+
+
+# punctuators : 
+# !	$	&	(	)	...	:	=	@	[	]	{	|	}
+
+# Names must not start with two underscores : __invalidName
+
+
+# these description gives the interospection about the app  this is block string    
+"""
+    Multiline string are written in graphQL. For description purpose only. they are part of introspection 
+    Block string preserves white space and line terminators.
+    Block string are written in triple quotes.
+    they can contain both single and double quotes.
+    they can also contain escape sequences.
+    they can also contain unicode characters.
+"""
+
+#this is single line string
+"Single line interospection "
+
+
+type User{
+    "this is gives the description about the id"
+    id:Id!
+}
+
+# Document : it is actually a request code which is handled by graphQL service.
+# types : Executable - are executed by services, they contain operation defination , TypeSystemDocument - must not be executed
+# Executable document can contain multiple operations, if there is just one operation we can omit it if there are multiple operations we have to give name to each operations.
+# while submiting document to service we must also submit the name of opertion to be executed.
+
+# there are three types of operations that can exist in graphQL document: 
+query{
+
+}
+
+mutation{
+    liekstory(id:12414){
+        story{
+            likecount
+        }
+    }
+}
+
+subscription{
+
+}
+
+
+
+# when documentation contains only one operation and it's query we can name it as 
+{
+     "here we have omitted the operation name and query this is wrong description is not permitted the below given snippet is correct"
+    name, 
+    eamil
+}
+
+{
+    name,
+    email,
+}
+
+
+query{
+    "this is selection set In selection set we define all the field that we need to fetch. it is an ordered collection of items".
+    id,
+    firstName, 
+    lastName,
+}
+
+# the above operation is a query operation and the id, firstName, lastName forms a selection set.
+# each items in a selection set is a field 
+# each field can be also an object which is again made up of field.
+
+query{
+    user(id:4){
+    id,
+    name,
+    email,
+    address{
+        house_no,
+        pincode
+    }
+    }
+  
+}
+
+# here address is again a object which contains the subfield.
+
+# field can also have arguments which is used to pass the value to the field.
+query{
+    user(id:4, isActive:true){
+    id,
+    name,
+    email,
+    address{
+        house_no,
+        pincode
+    }
+    }
+  
+}
+
+# here id is the argument passed to the user field. 
+# field can also have directives which are used to modify the execution of the field.
+# there are two types of directives in graphQL : @include and @skip
+# @include : it is used to include the field in the result set if the condition is true.
+# @skip : it is used to skip the field in the result set if the condition is true.  
+# filed can have multiple arguments and directives.
+
+
+# we can define the alias for the field.
+# here user1 is the alias for the user field.
+# alias is used to rename the field in the result set.
+query{
+    user1: user(id:4){
+    id,
+    name,
+    email,
+    address{
+        "here house_no is aliased to HouseNo"
+        house_no : HouseNo,
+        pincode
+    }
+    }
+} 
+
+
+
+# fragments : it is used to reuse the selection set.
+# it is defined using the fragment keyword.
+# it is defined outside the operation.
+# it is used to avoid repetition of the selection set.
+
+
+# here userDetails is defined on type User and it can only be used on type User.
+fragment userDetails on User{
+    id,
+    name,
+    email,
+}
+
+query {
+    user(id:4){
+        ...userDetails,
+        address{
+            house_no:HouseNo,
+            pincode,
+        }
+    }
+}
+
+
+# writing variable in fragemetns and query
+query getUser($userId:ID!){
+    user(id:$userId){
+        ...userDetails,
+        address{
+            house_no:HouseNo,
+            pincode,
+        }
+    }
+}
+
+query fetchDetail($userId:ID!){
+    user(id:$userId){
+        id,
+        email,
+        password,
+    }
+}
+
+
+# fragments cannot be used on scalar becuase there is only single field in scalar.
+# inline fragments 
+query findUser[
+    user(id:4){
+        id,
+        emial,
+        name,
+        ... on friends{
+            friends{
+                count
+            }
+        }
+    }
+]
+
+# they are used to create directive as well 
+
+# directive 
+
+
+# input values : can be scalar, enumeriation, list, object, 
+# variable, constants 
+
+#variable : type
+$name:string
+
+14:int
+
+# these are primitive data types in graphQL
+# intValue, floatValue, stringValue, booleanValue, nullValue, enumValue, listValue, objectValue.
+# boolean : true, false
+# null : null  
+# int : 123, -123, 0
+# float : 123.45, -123.45, 0.0 10e4
+
+
+
+# ENUM_VALUES are all caps (recommended)
+
+# LIST : [ 1, 2, 3, 4, 5], List values are ordered collection of values.
+# OBJECT : { key1: value1, key2: value2} , Object values are unordered collection of key-value pairs.
+
+query NameOne($Id: ID!, $isActive: Boolean!){
+    user(id:$Id, isActive:$isActive){
+        id,
+        name,
+        email,
+    }
+}
+
+# here we have defined enumeriations
+const enumeriation Colors{
+    RED,
+    GREEN,
+    BLUE,
+}
+
+
+
+# Main concepts : 
+# Documents : Query sting | Request to graphql service they contain operations.
+# Document types : Query, mutation, subscription --  these are operations type.
+# Selection set : set of filed 
+# fields : Scalar , objects , lists
+# Variables : $name
+# variables with types : $name:string
+# Directive : 
+# arguments : 
+# Introspection :  
+    """
+        Block string 
+    """
+
+    "Regular string"
+
+
+
+
+
+# Graphql client -> Request(Document(Query string))  - > Graphql Service -> schema - > Resolver(bridge between schema and datasource) -> return(response) 
+
+# variable defination  
+$age : Int
+$name : String
+$device : null
+$person : Object
+
+
+# here we have passed Id as a variable.
+query FetchUser($Id:ID){
+    user(id:$Id){
+        userName : name,
+        email,
+        password
+    }
+}
+
+
+# here we have define the fragment
+fragment profileFrag on data{
+    profilePicture,
+    link 
+    
+}
+
+query FetchProfile($Id:ID!){
+    profile(id:$Id){
+        ...profileFrag
+    }
+}
+
+
+
+# working 
+# GraphQL query 
+    #-> sent to server over http 
+        #-> server revies the request 
+            #-> perform opreations written in query 
+                #-> fetch data using datasource and schema using resolver 
+                    #-> sends back the data.
+
+
+
+
+# types : 
+    # nameType : String, Int, Null , ID
+    # listType : [Int], [String]
+    # nonNullType : Int! here int cannot be null now.
+
+
+type Address{
+    houseNo:String!,
+    pincode:Int!
+}
+
+type UserSchame{
+    id:ID!,
+    age:Int,
+    contactNo:[Int]!
+    address:Address!
+}
+
+
+# Derictive is a way to define the metadata and additional information how the query is executed.
+@include(if:$withEmailField)
+@skip(if:$withEmailField)
+@depricated()
+
+# we can define custom directive 
+directive @auth(role:String) on FIELD_DEFINATION
+
+
+
+
+# Type system : 
+#  it helps us to write a schema for the graphql service.
+# we write schema using type system. 
+# Resolvers is used to connect schema and datasource.
+# Query String is used to make request.
+
+
+
+# Schema ( Backend strcuture for graphql service) - API contract written on server
+
+# Docuement (Request string with operations) - QUery string written on client
+
+# Resolver (Schema - DataSource) - 
+
+
+# type query is like just a get method of rest api
+type query{
+    user(id:ID): User!
+    post(limit:Int):[Post]!
+}
+
+
+# type mutation is like a post
+# here we can create user 
+type mutation{
+    user(user:User):User!
+}
+
+
+#type subscription
+#type subscription is used for working with real time communications like websocket etc.
+
+type subscription{
+    chunks(next:sequence):Video!
+}
+
+type Address{
+    houseNo:String!,
+    pinCode:String!,
+}
+
+# here we have defined what all things are there in a database.
+# this is a schema that we have defined along with operations that can be performed on it
+# Schema = data + operations on data
+type User{
+    id:ID!
+    name:String!
+    age:Int!
+    email:String!
+    address:Address!
+}
+
+
+# these are called sub end points
+type Query{
+    user:User!
+    user(id:ID):User
+    post:Post!
+    post(limit:int):[Post]!
+}
+
+
+# query that can be performed on the above Query 
+query {
+    user{
+        id,
+        name,
+        email,
+        age
+    }
+}
+
+"this above query will hit endpoints in Query{} and give us the output"
+
+
+# backend route :
+# MVC : Model - python classes in django , classed in typeORM/ TS that map to db, View (where we write )
+# View : Works with frontend
+# Contoller : bridges view and model takes data from model and populates in view.
+
+
+
+# resolvers are similar to controller 
+const resolvers = {
+    # this is one function inside the resolver;
+    user()=> userRepository.find();
+}
+
+
+# graphQL is used just for json data exchange 
+# if we want to exchange html or text we have to use restapis
+
+# steup 
+# Schema file user.graphql 
+# resovler file : .ts
+# dataSource.db file 
+# route file
+
+
+
+# union defination 
+union color = RED | GREEN | BLUE
+
+enum colors{
+    RED
+    BLUE
+    GREEN
+}
+
+

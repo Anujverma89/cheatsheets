@@ -563,6 +563,8 @@ fetch("api",{
 * Now when there is a communication between cross domain browser will impliment cors and block the `response`.
 * for this we have to set options in response : `Access-Control-Allow-Credentials : true`, `Access-Control-Allow-Origin : "domain"`
 * don't include `*` wildcard becuase this will not work. 
+* Cors is setup by the brower 
+* ACCESS-CONTROL-ALLOW-PARAMTER Is set by server
 
 
 ## CSRF : Cross Site request forgery 
@@ -723,3 +725,4 @@ fetch("api",{
     * create docker image 
     * create CI pipeline 
     * create gunicorn-conf file 
+

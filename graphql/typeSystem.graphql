@@ -1,0 +1,69 @@
+# Type system desctiption defines which all types exist in graphQL
+"Scalar types" 
+# ID
+# Int
+# String
+# Null
+# Object 
+# List
+# Float 
+# Boolean 
+
+"Object types"
+type User{
+    name:String,
+    email:String,
+}
+
+# query can only select the subset of the Object User.
+
+
+"Interface defination"
+interace job{
+    role:String
+}
+
+type Human impliments job{
+    name:String, 
+    email:string,
+}
+
+
+"Union types"
+union role = admin | user | manager
+
+
+"enum types"
+enum colors{
+    RED
+    GREEN
+    BLUE
+}
+
+
+"Input types used as arguments to queries and mutations"
+# here is id is passed to find user.
+query Username($id:ID){
+    User(id:$id){
+        userName
+    }
+}
+
+
+
+# Extending the data type that we have defined using extend keyword 
+extend type User{
+    Dob:String,
+    pincode:Int,
+}
+
+extend enum colors{
+    YELLOW
+}
+
+
+extend interface job{
+    salary:Int,
+}
+
+extend union role = regularUser

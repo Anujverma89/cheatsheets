@@ -1,0 +1,15 @@
+artifact_uri: file:///home/anuj/Desktop/tutorials/generalAI/mlruns/0/c189a4bb934c48b28f0dd112d9e84ca0/artifacts
+end_time: 1747892857380
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: c189a4bb934c48b28f0dd112d9e84ca0
+run_name: trusting-stork-300
+run_uuid: c189a4bb934c48b28f0dd112d9e84ca0
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1747892857372
+status: 3
+tags: []
+user_id: anuj

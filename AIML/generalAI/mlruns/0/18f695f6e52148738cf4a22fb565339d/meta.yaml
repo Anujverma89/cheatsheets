@@ -1,0 +1,15 @@
+artifact_uri: file:///home/anuj/Desktop/tutorials/generalAI/mlruns/0/18f695f6e52148738cf4a22fb565339d/artifacts
+end_time: 1747892913016
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: 18f695f6e52148738cf4a22fb565339d
+run_name: big-worm-443
+run_uuid: 18f695f6e52148738cf4a22fb565339d
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1747892910247
+status: 3
+tags: []
+user_id: anuj

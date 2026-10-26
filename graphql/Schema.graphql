@@ -1,0 +1,105 @@
+# schema defination : 
+# Schema is nothing but the strucutre of the data that is provided by api along with the operations supported like query , mutation, subscription
+type User{
+    name:String, 
+    email:String
+}
+
+
+# root operations  
+type Query{
+
+}
+
+type Mutation{
+
+}
+
+type Subscription{
+
+}
+
+
+
+# We can extend everything like type, enum, interface, union etc this is called type extension 
+# the members of union cannot be scalar, enum or other they have to an valid object type.
+union user = Adimn | Manager
+
+extend union user = Staff
+
+
+
+# Schema extension 
+" if you are only working with root operations no need of defining schema{} it's already present"
+schema{
+    Query:Query
+}
+
+
+# if user defined then schema is needed
+
+schema {
+    getUser:Query
+}
+
+
+type getUser{
+    "Here getUser is a representation of a query"
+}
+
+
+# Input types and output types : 
+# Input types : what can we pass as input in argument and directives scalar, enums, input objects
+# Output types : what is sent from server : interace, unions, object
+# types used as output only : Interface, unions, Objects 
+# both : enums, scalar.
+
+# wrapping type : List[] it wraps other scaler like int, string etc 
+
+
+# input object and object are two different things
+
+
+
+# Schema defines what kind of data exists on the table and what all things can be queried from server.
+# schema is defined by graphql service.
+
+# Inorder to define schema we use SDL in graphQl that is schema defination language.
+
+# in languages like javascript and other we pass argument as ordered list.
+
+
+
+# okay so when we defin schema in the graphql service 
+
+type User{
+    name:String!
+    email:String!
+}
+
+# root operations 
+type Query{
+    getUser(id:ID):User!
+}
+
+
+
+# client side query 
+# here client should represent the same endpoint in the User.
+
+query{
+    User(id:ID){
+        name,
+        email,
+    }
+}
+
+mutation{
+    createUser(id:ID){
+
+    }
+}
+
+# the object in the operation and document should match with the endpoints the root operations.
+
+# we can use type input in schema defination itself.

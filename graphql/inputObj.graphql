@@ -1,0 +1,18 @@
+# types allowed as input : enums, scalar, inputobject
+
+"input object starts with input keyword"
+
+input userDetail{
+    name:String
+    pass:String
+}
+
+
+# ciruclar dependency is always a problem in programming 
+# A -> imports B and B -> Import A
+
+
+# we can also extend input objects : 
+extend input userDetail{
+    email:String
+}
