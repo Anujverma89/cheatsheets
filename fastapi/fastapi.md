@@ -726,3 +726,67 @@ fetch("api",{
     * create CI pipeline 
     * create gunicorn-conf file 
 
+
+
+# Uvicorn -> Starlett -> eventloop or anyio -> endpoints
+
+
+# Databases : 
+    * Connection : One per request or as we needed by query(depends oon configuration and backend)
+    * Transaction : One unit of execution. 
+    * One connection -> One transaction  at any point.
+    * One Transaction : Many queries unless explictly commited.
+    * All SQL queries runs inside transaction because they follow ACID property internally. 
+    * Non SQL queries can run without transaction.
+
+
+# Sqlalchemy : 
+    * Sql query -> 
+        * Database -> 
+            * Retrivew rows -> 
+                * ORM relationship making
+                    * convert back to object -> 
+                        * check identity map -> 
+                            * if not in idenity map -> store 
+
+    * Collection instrumentation 
+    * Relationship loading machinery 
+
+    * Loading modes : 
+        * Eager 
+        * Lazy
+    * Loading stratigies : 
+        * joinedload() - eager
+            * loads relationship together resulting in duplicates
+            * total one query is made
+            * But this costs the bandwidth.
+            * use uqniue to deduplicate the data.
+        * selectinload() - eager
+            * You get unique values. 
+            * for one to many relationship.
+            * first main quuery is run 
+            * data from mainquery is used to fetch sub query.
+            * total of two queries are made.
+        * subqueryload() - eager
+            * this uses single query to load data from table.
+            * first evaluate the main query uses it's result to fetch sub query.
+        * raiseload() - error
+        * immediateload() - load immediately 
+        * lazy = select ( N + 1) queries
+
+    * IN SQL : 
+        * Subquery : It uses sub query result to fetch main query.
+        * In : it uses the parenet result to ftech child result and returns the child result.
+        * For any query it cannot return two tables, either a combined table will be returned or a final table will be returned.
+
+    * Scalar() : 
+        * Each row is tuple in python.
+        * scalar() returns the first column of first row.
+        * scalars() returns the first column of all rows.
+
+    
+# AI Roles : 
+    * AI engineer : using models in applications
+    * ML engeineer : develloping model
+    * Applied scientist : developing & researching algorithms
+    * Ai researcher : do something
